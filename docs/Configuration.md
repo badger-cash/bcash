@@ -302,6 +302,12 @@ and it relays nothing. It also reads these:
 
 - `request-mempool`: Once synced, ask peers for the transactions in their
   mempools that match our filter (default: true).
+- `require-bloom`: Connect only to peers that serve BIP 37 Bloom filters
+  (default: true). Bitcoin ABC stopped serving them by default in v0.34.5.
+  With `false`, the node also uses peers that don't: it downloads whole
+  blocks from them and has them relay every transaction, filtering both
+  itself. It never asks such a peer for its mempool, because the peer
+  would disconnect.
 - `web-transport`: The `WebTransport` class, to connect to nodes over
   WebTransport alone, as a page does (JavaScript only).
 - `wt-seeds`: The WebTransport seeds to start from, in place of the
