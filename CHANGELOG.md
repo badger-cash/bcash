@@ -1,12 +1,13 @@
 # bcash Release Notes and Changelog
-### Applies to: bcash v3.0.0
-### Date updated: October 31, 2026
+### Applies to: bcash v3.0.1
+### Date updated: December 3, 2026
 
 ## Authors
 The bcoin and bcash contributors
 
 # Table of Contents
 [SECTION I: ECASH EDITION](#section-i-ecash-edition)<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;[v3.0.1](#v301)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.0](#v300)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v2.6.1](#v261)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v2.6.0](#v260)<BR>
@@ -39,6 +40,23 @@ The bcoin and bcash contributors
 Releases on the `ecash` branch, tagged `vX.Y.Z-ecash`, sync with the eCash
 (XEC) network. Each release's full notes, with its test results, are on the
 [releases page](https://github.com/badger-cash/bcash/releases).
+
+## v3.0.1
+
+### SPV without bloom filters
+
+Bitcoin ABC v0.34.5 stopped serving BIP 37 bloom filters by default. Its
+nodes advertise no `NODE_BLOOM`, and they disconnect a peer that sends them
+`filterload`, `mempool` or a request for a filtered block. An SPV node
+connects only to peers that serve bloom filters, so as ABC nodes upgrade it
+has fewer peers to choose from.
+
+- **New option `require-bloom`** (`requireBloom` for a pool, default
+  `true`). With `false`, an SPV node also uses peers without bloom filters.
+  It downloads whole blocks from them, has them relay every transaction,
+  and filters both itself. Peers that serve bloom filters still get the
+  node's filter. See [Configuration.md](docs/Configuration.md).
+- With the default, nothing changes.
 
 ## v3.0.0
 

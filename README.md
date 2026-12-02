@@ -1,6 +1,6 @@
 # bcash
-### Applies to: bcash v3.0.0
-### Date updated: October 31, 2026
+### Applies to: bcash v3.0.1
+### Date updated: December 3, 2026
 
 ## Authors
 The bcoin and bcash contributors

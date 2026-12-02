@@ -1,6 +1,6 @@
 {
   "name": "bcash",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "eCash full node and library",
   "license": "MIT",
   "repository": "git://github.com/badger-cash/bcash.git",
