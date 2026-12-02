@@ -1,5 +1,5 @@
 # bcash Documentation
-### Applies to: bcash v3.0.1
+### Applies to: bcash v3.0.2
 ### Date updated: December 3, 2026
 
 ## Authors

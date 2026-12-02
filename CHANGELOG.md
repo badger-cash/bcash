@@ -1,5 +1,5 @@
 # bcash Release Notes and Changelog
-### Applies to: bcash v3.0.1
+### Applies to: bcash v3.0.2
 ### Date updated: December 3, 2026
 
 ## Authors
@@ -7,6 +7,7 @@ The bcoin and bcash contributors
 
 # Table of Contents
 [SECTION I: ECASH EDITION](#section-i-ecash-edition)<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;[v3.0.2](#v302)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.1](#v301)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.0](#v300)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v2.6.1](#v261)<BR>
@@ -40,6 +41,21 @@ The bcoin and bcash contributors
 Releases on the `ecash` branch, tagged `vX.Y.Z-ecash`, sync with the eCash
 (XEC) network. Each release's full notes, with its test results, are on the
 [releases page](https://github.com/badger-cash/bcash/releases).
+
+## v3.0.2
+
+### Peers with Bloom filters first
+
+With `require-bloom` set to `false`, peers without Bloom filters are now a
+fallback, not equals. Nothing changes with the default.
+
+- **Range scans fall back to whole blocks.** A filtered range scan used to
+  fail when no peer served Bloom filters. Now, once no peer serving them is
+  left to try, it downloads whole blocks from the others and filters them
+  itself.
+- **Peers without Bloom filters take at most half the outbound slots.**
+  Once they hold those, the node dials addresses that advertise Bloom
+  filters. Nodes named in `nodes` are exempt.
 
 ## v3.0.1
 
