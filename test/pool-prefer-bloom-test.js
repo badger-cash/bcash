@@ -172,10 +172,18 @@ describe('Pool without requireBloom: bloom peers first', function() {
         await pool.chain.add(header);
 
       let whole = 0;
-      const request = pool.requestFullBlocks.bind(pool);
-      pool.requestFullBlocks = (...args) => {
+      // Blocks asked for at once, request by request.
+      const asked = [];
+      const requestFull = pool.requestFullBlocks.bind(pool);
+      pool.requestFullBlocks = (peer, hashes, timeout) => {
         whole += 1;
-        return request(...args);
+        asked.push(hashes.length);
+        return requestFull(peer, hashes, timeout);
+      };
+      const requestMerkle = pool.requestMerkleBlocks.bind(pool);
+      pool.requestMerkleBlocks = (peer, hashes, timeout) => {
+        asked.push(hashes.length);
+        return requestMerkle(peer, hashes, timeout);
       };
 
       const filter = BloomFilter.fromRate(1, 0.000001, BloomFilter.flags.NONE);
@@ -190,7 +198,7 @@ describe('Pool without requireBloom: bloom peers first', function() {
         await pool.close();
         await pool.chain.close();
       }
-      return {matched, whole};
+      return {matched, whole, asked};
     };
 
     const host = node => `127.0.0.1:${node.pool.options.port}`;
@@ -213,6 +221,13 @@ describe('Pool without requireBloom: bloom peers first', function() {
         [host(nodes[0]), host(nodes[1])]);
       assert.strictEqual(whole, 0, 'asked for whole blocks');
       assert.strictEqual(matched.length, 20);
+    });
+
+    it('asks for many merkleblocks at once, but few whole blocks', async () => {
+      const filtered = await scan({requireBloom: false}, [host(nodes[1])]);
+      assert.deepStrictEqual(filtered.asked, [20]);
+      const whole = await scan({requireBloom: false}, [host(nodes[0])]);
+      assert.deepStrictEqual(whole.asked, [16, 4]);
     });
   });
 });
