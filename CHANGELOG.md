@@ -1,12 +1,13 @@
 # bcash Release Notes and Changelog
-### Applies to: bcash v3.0.2
-### Date updated: December 3, 2026
+### Applies to: bcash v3.0.3
+### Date updated: December 15, 2026
 
 ## Authors
 The bcoin and bcash contributors
 
 # Table of Contents
 [SECTION I: ECASH EDITION](#section-i-ecash-edition)<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;[v3.0.3](#v303)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.2](#v302)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.1](#v301)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.0](#v300)<BR>
@@ -41,6 +42,17 @@ The bcoin and bcash contributors
 Releases on the `ecash` branch, tagged `vX.Y.Z-ecash`, sync with the eCash
 (XEC) network. Each release's full notes, with its test results, are on the
 [releases page](https://github.com/badger-cash/bcash/releases).
+
+## v3.0.3
+
+### Faster range scans
+
+- **A filtered range scan asks each peer for 256 blocks at once, not 16.**
+  Each batch costs a round trip, so a scan of a distant peer spent nearly
+  all its time waiting. From a testnet peer 300 ms away, 2,000 blocks now
+  take 5 seconds instead of 42. An explicit `batch` still applies.
+- **Whole blocks are still asked for 16 at a time**, including when a
+  filtered scan falls back on peers without Bloom filters.
 
 ## v3.0.2
 
