@@ -1,12 +1,13 @@
 # bcash Release Notes and Changelog
-### Applies to: bcash v3.0.3
-### Date updated: December 15, 2026
+### Applies to: bcash v3.0.4
+### Date updated: December 16, 2026
 
 ## Authors
 The bcoin and bcash contributors
 
 # Table of Contents
 [SECTION I: ECASH EDITION](#section-i-ecash-edition)<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;[v3.0.4](#v304)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.3](#v303)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.2](#v302)<BR>
 &nbsp;&nbsp;&nbsp;&nbsp;[v3.0.1](#v301)<BR>
@@ -42,6 +43,17 @@ The bcoin and bcash contributors
 Releases on the `ecash` branch, tagged `vX.Y.Z-ecash`, sync with the eCash
 (XEC) network. Each release's full notes, with its test results, are on the
 [releases page](https://github.com/badger-cash/bcash/releases).
+
+## v3.0.4
+
+### No more bsock security alert
+
+- **bsock is replaced by `@badger-cash/bsock`.** bsock bundled an old copy
+  of faye-websocket, which is the subject of a critical advisory
+  (GHSA-jj93-39pf-7mcf) with no fixed bsock version. `@badger-cash/bsock`
+  uses the maintained `ws` library instead, with the same API. bcurl and
+  bweb are forked in badger-cash to depend on it. Projects that take this
+  version no longer get the alert.
 
 ## v3.0.3
 
