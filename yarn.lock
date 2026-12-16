@@ -2,6 +2,13 @@
 # yarn lockfile v1
 
 
+"@badger-cash/bsock@git+https://github.com/badger-cash/bsock.git#v0.2.0":
+  version "0.2.0"
+  resolved "git+https://github.com/badger-cash/bsock.git#867c06f7f8a51c4a1e7349db9eb7aed02fc3e482"
+  dependencies:
+    bsert "~0.0.12"
+    ws "^8.23.2"
+
 "@esbuild/aix-ppc64@0.28.2":
   version "0.28.2"
   resolved "https://registry.yarnpkg.com/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz#bf6e10303bcf2e7c686975fa52f937ec2728d8bc"
@@ -327,13 +334,13 @@ base64-js@^1.3.1:
     bufio "~1.0.7"
     loady "~0.0.5"
 
-"bcurl@git+https://github.com/bcoin-org/bcurl.git#semver:^0.1.6":
-  version "0.1.10"
-  resolved "git+https://github.com/bcoin-org/bcurl.git#d7e088fad4c284fb5d6fd7205c6b903bd3e6bf83"
+"bcurl@git+https://github.com/badger-cash/bcurl.git#v0.1.10-badger.1":
+  version "0.1.10-badger.1"
+  resolved "git+https://github.com/badger-cash/bcurl.git#b791d39f919c781b7db6e65bd6b234ba3b386b4b"
   dependencies:
+    "@badger-cash/bsock" "git+https://github.com/badger-cash/bsock.git#v0.2.0"
     brq "~0.1.8"
     bsert "~0.0.10"
-    bsock "~0.1.9"
 
 "bdb@git+https://github.com/bcoin-org/bdb.git#semver:~1.2.1":
   version "1.2.2"
@@ -466,23 +473,10 @@ bsert@~0.0.10:
   resolved "https://registry.yarnpkg.com/bsert/-/bsert-0.0.10.tgz#231ac82873a1418c6ade301ab5cd9ae385895597"
   integrity sha512-NHNwlac+WPy4t2LoNh8pXk8uaIGH3NSaIUbTTRXGpE2WEbq0te/tDykYHkFK57YKLPjv/aGHmbqvnGeVWDz57Q==
 
-bsert@~0.0.13:
+bsert@~0.0.12, bsert@~0.0.13:
   version "0.0.13"
   resolved "https://registry.yarnpkg.com/bsert/-/bsert-0.0.13.tgz#60bfe52b70fc920245496ba5ecab33f121749918"
   integrity sha512-gYzSj8I2lDTKvl4aRSYs2CZIpeJugq7RjGhLRG+Jl//gEW5B2u1MKB6exVCL09FqYj6JRQAAgRwQHMOWvr7A8A==
-
-"bsock@git+https://github.com/bcoin-org/bsock.git#semver:~0.1.9":
-  version "0.1.9"
-  resolved "git+https://github.com/bcoin-org/bsock.git#7cf76b3021ae7929c023d1170f789811e91ae528"
-  dependencies:
-    bsert "~0.0.10"
-
-bsock@~0.1.8, bsock@~0.1.9:
-  version "0.1.9"
-  resolved "https://registry.yarnpkg.com/bsock/-/bsock-0.1.9.tgz#6aa14b8e4bda730e0f60ec73eb52a8a888ac22c8"
-  integrity sha512-/l9Kg/c5o+n/0AqreMxh2jpzDMl1ikl4gUxT7RFNe3A3YRIyZkiREhwcjmqxiymJSRI/Qhew357xGn1SLw/xEw==
-  dependencies:
-    bsert "~0.0.10"
 
 "bsocks@git+https://github.com/bcoin-org/bsocks.git#semver:~0.2.6":
   version "0.2.6"
@@ -552,12 +546,12 @@ bufio@~1.2.3:
   dependencies:
     bsert "~0.0.10"
 
-"bweb@git+https://github.com/bcoin-org/bweb.git#semver:=0.1.9":
-  version "0.1.9"
-  resolved "git+https://github.com/bcoin-org/bweb.git#31ae94ec9e97079610394e91928fe070d312c39d"
+"bweb@git+https://github.com/badger-cash/bweb.git#v0.1.9-badger.1":
+  version "0.1.9-badger.1"
+  resolved "git+https://github.com/badger-cash/bweb.git#a8e1a815ee218104ac9a870b7f0b1b9d51684f3d"
   dependencies:
+    "@badger-cash/bsock" "git+https://github.com/badger-cash/bsock.git#v0.2.0"
     bsert "~0.0.10"
-    bsock "~0.1.8"
 
 call-bind-apply-helpers@^1.0.1, call-bind-apply-helpers@^1.0.2:
   version "1.0.2"
@@ -1792,6 +1786,11 @@ wrappy@1:
   version "1.0.2"
   resolved "https://registry.yarnpkg.com/wrappy/-/wrappy-1.0.2.tgz#b5243d8f3ec1aa35f1364605bc0d1036e30ab69f"
   integrity sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==
+
+ws@^8.23.2:
+  version "8.23.2"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.2.tgz#89f3d8190079bc1ee97e093d4c8954feb5df523b"
+  integrity sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==
 
 y18n@^5.0.5:
   version "5.0.8"
